@@ -191,7 +191,7 @@
       ]
     },
     "google_news": {
-      "enabled": true,
+      "enabled": false,
       "query": "\"Federal Reserve\" OR inflation OR earnings OR stocks OR economy",
       "language": "en",
       "country": "US",
