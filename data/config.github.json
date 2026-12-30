@@ -18,7 +18,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 8.0,
         "topic_dedup": true
       },
       "tech-blog": {
@@ -26,7 +26,7 @@
         "topic_dedup": false
       },
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
@@ -118,6 +118,46 @@
         "enabled": false,
         "category": "linux-kernel",
         "profile": "tech-news"
+      },
+      {
+        "name": "MarketWatch Top Stories",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "WSJ Markets",
+        "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "BBC Business",
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "The Guardian Business",
+        "url": "https://www.theguardian.com/uk/business/rss",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "NYT Business",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
       }
     ],
     "reddit": {
@@ -152,24 +192,71 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "profile": [
+            "tech-news",
+            "finance-news"
+          ]
         }
       ]
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "央行 OR 美联储 OR A股 OR 财报 OR 经济 OR 关税",
+      "language": "zh-CN",
+      "country": "CN",
+      "ceid": "CN:zh-Hans",
+      "max_results": 30,
+      "category": "finance",
+      "profile": "finance-news"
+    },
+    "gdelt": {
+      "enabled": true,
+      "query": "(finance OR markets OR \"central bank\" OR earnings OR economy)",
+      "mode": "ArtList",
+      "max_records": 50,
+      "timespan": null,
+      "language": "english",
+      "country": null,
+      "category": "finance",
+      "profile": "finance-news"
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
-    "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
-    ],
-    "category_groups": {},
+    "max_items": 20,
+    "group_by": "profile",
+    "category_groups": {
+      "tech-news": {
+        "name": "科技新闻",
+        "limit": 8,
+        "categories": [
+          "tech-news"
+        ]
+      },
+      "tech-blog": {
+        "name": "科技博客",
+        "limit": 4,
+        "categories": [
+          "tech-blog"
+        ]
+      },
+      "finance-news": {
+        "name": "财经新闻",
+        "limit": 8,
+        "categories": [
+          "finance-news"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 3,
+    "profile_order": [
+      "finance-news",
+      "tech-news",
+      "tech-blog"
+    ]
   },
   "webhook": {
     "enabled": true,
