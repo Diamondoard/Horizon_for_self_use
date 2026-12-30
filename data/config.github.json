@@ -128,24 +128,8 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "WSJ Markets",
-        "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
         "name": "BBC Business",
         "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "The Guardian Business",
-        "url": "https://www.theguardian.com/uk/business/rss",
         "enabled": true,
         "category": "finance",
         "profile": "finance-news",
@@ -158,6 +142,13 @@
         "category": "finance",
         "profile": "finance-news",
         "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google News 中文财经",
+        "url": "https://news.google.com/rss/search?q=%E5%A4%AE%E8%A1%8C+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+A%E8%82%A1+OR+%E8%B4%A2%E6%8A%A5+OR+%E7%BB%8F%E6%B5%8E+OR+%E5%85%B3%E7%A8%8E&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
       }
     ],
     "reddit": {
@@ -201,16 +192,16 @@
     },
     "google_news": {
       "enabled": true,
-      "query": "央行 OR 美联储 OR A股 OR 财报 OR 经济 OR 关税",
-      "language": "zh-CN",
-      "country": "CN",
-      "ceid": "CN:zh-Hans",
+      "query": "\"Federal Reserve\" OR inflation OR earnings OR stocks OR economy",
+      "language": "en",
+      "country": "US",
+      "ceid": "US:en",
       "max_results": 30,
       "category": "finance",
       "profile": "finance-news"
     },
     "gdelt": {
-      "enabled": true,
+      "enabled": false,
       "query": "(finance OR markets OR \"central bank\" OR earnings OR economy)",
       "mode": "ArtList",
       "max_records": 50,
